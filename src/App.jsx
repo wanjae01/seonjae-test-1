@@ -1,22 +1,23 @@
+import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { CareProvider } from "./context/CareContext";
 import Home from "./pages/Home";
-import Test from "./pages/Test";
-import Result from "./pages/Result";
-import Layout from "./components/layout/Layout";
+import Care from "./pages/Care";
+import ControlRoom from "./pages/ControlRoom";
 
-function App() {
+export default function App() {
   return (
-    // <div className="text-red-600">hello</div>
-    <BrowserRouter>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/test" element={<Test />} />
-          <Route path="/result" element={<Result />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
+    <CareProvider>
+      <BrowserRouter>
+        <div className="h-screen bg-paper">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/care/:personaId" element={<Care />} />
+            <Route path="/relay" element={<ControlRoom />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </CareProvider>
   );
 }
-
-export default App;

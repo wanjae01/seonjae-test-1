@@ -1,70 +1,71 @@
-# Getting Started with Create React App
+# 잇:다 (ITDA) — 사람 없는 AI 고객센터
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **"전화하지 마세요. 이미 해결되고 있으니까요."**
 
-## Available Scripts
+잇다는 배달 플랫폼(쿠팡이츠·배달의민족·우버이츠 등)의 CS를 통째로 대체하는
+**AI as a Service**입니다. 음식을 주문한 **고객**, 음식점 **사장님**, 배달
+**라이더** — 서로 연결된 세 사람의 문제를 **하나의 AI가 동시에 중재**합니다.
 
-In the project directory, you can run:
+이름의 뜻: 세 사람을 **잇다**(connect) + **Eats**.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 우리가 버린 고객센터의 상식 6가지 (역발상)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| # | 기존 고객센터 | 잇다 |
+|---|---|---|
+| 1 | ARS 번호 누르고 상담원 연결 대기 | **대기 0분.** 접속하는 순간이 상담 시작 |
+| 2 | 유저가 문제를 설명해야 함 | **묻기 전에 해결.** AI가 주문·운영 데이터를 먼저 보고 "이것 때문에 오셨죠?"를 꺼내놓음 |
+| 3 | FAQ 트리, 카테고리 미로, 긴 양식 | **메뉴 없음.** 문의의 90%는 큰 버튼 몇 번의 탭으로 끝남. 글이 어려우면 말로 |
+| 4 | 고객·사장님·라이더 CS가 따로 운영 | **3자 동시 중재.** 누락 신고 → 사장님 확인 → 라이더 재배차가 한 번의 대화 안에서 일어남 |
+| 5 | "검토 후 3영업일 내 연락드리겠습니다" | **접수가 아니라 처리.** 환불은 대화가 끝나기 전에 입금. 모든 처리는 **영수증**으로 증명 (처리 시간 · 사람 개입 0명) |
+| 6 | 작은 글씨, 복잡한 화면, 디지털 소외 | **시니어 모드.** 버튼 하나로 전체 UI 1.25배 확대 + 고대비 + 음성으로 묻고(STT) 소리로 듣기(TTS) |
 
-### `npm test`
+## 화면 구성
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **`/`** — 첫 화면의 유일한 질문: "어떤 분이신가요?" (고객 🍜 / 사장님 👨‍🍳 / 라이더 🛵)
+- **`/care/:personaId`** — AI 상담 채널. 선제 예측 카드 → 탭 → 실시간 실행 로그
+  → 3자 릴레이 → 처리 영수증 → 만족도. 자유 입력(텍스트/음성)도 키워드 매칭으로 처리
+- **`/relay`** — **AI 관제실.** "음식 누락" 사건 한 건이 고객·사장님·라이더
+  사이에서 사람 개입 없이 4분 32초 만에 종결되는 과정을 라이브로 재생
 
-### `npm run build`
+## 시나리오 커버리지 (데모)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **고객**: 메뉴 누락 · 배달 지연 · 음식 상태 이상(위생) · 환불 미입금 · 주소 오기입
+- **사장님**: 악성 리뷰 블라인드 · 정산 불일치 · 재료 소진 취소(고객과 AI가 대신 협의) · 라이더 픽업 지연 재배차 · 메뉴/영업시간 변경
+- **라이더**: 고객 연락 두절(대기 보상) · 배달 중 사고(보험·배차 이관·면책) · 배달비 누락 · 픽업 핀 오류 제보 · 배차 기준 투명 공개
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+각 시나리오는 `src/data/scenarios.js`에 선언적 플로우(말풍선 → 선택지 → 실행
+로그 → 릴레이 → 영수증)로 정의되어 있어, 실제 LLM·주문 API를 붙일 때 그대로
+대화 정책(policy)으로 쓸 수 있는 구조입니다.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 기술 스택
 
-### `npm run eject`
+- React 18 + React Router 6 (CRA)
+- Tailwind CSS 3
+- Web Speech API — 음성 입력(STT) / 답변 읽어주기(TTS)
+- 외부 백엔드 없음 — 시나리오 엔진이 AI 응대를 시뮬레이션하는 프로덕트 데모
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 실행
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+npm start        # http://localhost:3000
+npm run build    # 프로덕션 빌드
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 구조
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+├── App.jsx                  # 라우팅
+├── context/CareContext.jsx  # 시니어 모드 · 음성 출력 전역 상태
+├── data/scenarios.js        # ★ 3개 페르소나 × 시나리오 플로우 + 관제실 스크립트
+├── components/
+│   ├── partyStyle.js        # 고객/사장님/라이더/AI 컬러 토큰
+│   └── chat/                # 말풍선 · 탭 카드 · 실행 로그 · 릴레이 · 영수증 · 만족도
+└── pages/
+    ├── Home.jsx             # 페르소나 선택 + 역발상 원칙
+    ├── Care.jsx             # 시나리오 엔진 (채팅)
+    └── ControlRoom.jsx      # AI 관제실 라이브 리플레이
+```

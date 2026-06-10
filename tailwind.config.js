@@ -3,70 +3,74 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
-      fontSize: {
-        no: "0rem",
-      },
       colors: {
-        "mbti-yellow": "#F9F9CF",
-        "mbti-deep-yellow": "#fff890",
-        "mbti-blue": "#1898fd",
-        "mbti-light-blue": "#9cd2ff",
-        "mbti-purple": "#C17DD1",
-        "mbti-deep-purple": "#5d62fa",
-        "mbti-mint": "#8CFFEE",
-        "mbti-deep-mint": "#d0e9cc",
-        "mbti-pink": "#FF9CAA",
-        "mbti-light-pink": "#FFE5E6",
-        "mbti-red": "#FF0000",
-        "mbti-mac-red": "#fa517c",
-
-        "mbti-light-mint": "#6EFFEE",
-        "mbti-deeplight-mint": "#C3FCF1",
-        "mbti-brown": "#625F4E",
-        "mbti-light-brown": "#AFAB99",
-        "mbti-light-orange": "#FFCA8D",
-        "mbti-coral": "#F98E71",
-        "mbti-light-coral": "#FECCBE",
-        "mbti-deep-blue": "#645CBB",
-        "mbti-gray": "#4A4737",
+        // 잇다 브랜드 — 쿠팡이츠 계열의 시안/틸을 베이스로 한 3자 컬러 시스템
+        itda: {
+          50: "#ecfeff",
+          100: "#cffafe",
+          200: "#a5f3fc",
+          400: "#22d3ee",
+          500: "#06b6d4",
+          600: "#0891b2",
+          700: "#0e7490",
+          900: "#164e63",
+        },
+        customer: "#06b6d4", // 주문 고객 — 시안
+        owner: "#6366f1", // 음식점 사장님 — 인디고
+        rider: "#f59e0b", // 배달 라이더 — 앰버
+        ink: "#0f172a",
+        paper: "#f8fafc",
       },
       fontFamily: {
-        minhye: ["Minhye", "sans-serif"],
-        humanbumsuk: ["Humanbumsuk", "sans-serif"],
-        kyobohandwriting2021sjy: ["KyoboHandwriting2021sjy", "sans-serif"],
-        cafe24shiningstar: ["Cafe24Shiningstar", "sans-serif"],
-        middleschool_student: ["Middleschool_student", "sans-serif"],
-        beeunhye: ["Beeunhye", "sans-serif"],
-        bisang: ["Bisang", "sans-serif"],
-        cafe24surround: ["Cafe24Ssurround", "sans-serif"],
-        eland: ["ELAND_Nice_M", "sans-serif"],
-        pretendard: ["Pretendard-Regular", "sans-serif"],
+        sans: [
+          "Pretendard Variable",
+          "Pretendard",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "system-ui",
+          "Roboto",
+          "Helvetica Neue",
+          "Segoe UI",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          "Malgun Gothic",
+          "sans-serif",
+        ],
       },
-      height: {
-        12.5: "52px",
+      animation: {
+        "fade-up": "fadeUp 0.45s ease-out both",
+        "fade-in": "fadeIn 0.4s ease-out both",
+        "pop-in": "popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both",
+        "pulse-soft": "pulseSoft 2s ease-in-out infinite",
+        "dot-bounce": "dotBounce 1.2s ease-in-out infinite",
       },
-      maxHeight: {
-        12.5: "52px",
+      keyframes: {
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(14px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        popIn: {
+          "0%": { opacity: "0", transform: "scale(0.92)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        pulseSoft: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.55" },
+        },
+        dotBounce: {
+          "0%, 60%, 100%": { transform: "translateY(0)" },
+          "30%": { transform: "translateY(-5px)" },
+        },
       },
-      padding: {
-        full: "100%",
-        12.5: "52px",
-      },
-      borderRadius: {
-        "4xl": "2.25rem",
-      },
-      backgroundSize: {
-        "hand-heart": "34px 67px",
-      },
-      minWidth: {
-        16: "4rem",
-        20: "5rem",
-      },
-      maxWidth: {
-        16: "4rem",
-        20: "5rem",
+      boxShadow: {
+        card: "0 4px 24px rgba(15, 23, 42, 0.08)",
+        "card-lg": "0 12px 40px rgba(15, 23, 42, 0.14)",
       },
     },
   },
-  plugins: [require("@designbycode/tailwindcss-text-stroke")],
+  plugins: [],
 };
