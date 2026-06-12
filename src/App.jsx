@@ -4,6 +4,7 @@ import { CareProvider } from "./context/CareContext";
 import Home from "./pages/Home";
 import Care from "./pages/Care";
 import ControlRoom from "./pages/ControlRoom";
+import OpsMap from "./pages/OpsMap";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/care/:personaId" element={<Care />} />
             <Route path="/relay" element={<ControlRoom />} />
+            <Route path="/map" element={<OpsMap />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </div>

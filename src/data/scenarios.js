@@ -313,6 +313,83 @@ const customerScenarios = {
     ],
   },
 
+  "cancel-order": {
+    label: "주문을 취소하고 싶어요",
+    icon: "cancel",
+    flow: [
+      {
+        action: {
+          title: "주문 상태 실시간 확인",
+          steps: [
+            "주문 #3104 조회 — 2분 전 접수",
+            "가게 조리 시작 여부 확인 — 아직 조리 전",
+            "전액 환불 가능 판정",
+          ],
+        },
+      },
+      {
+        ai: "다행히 아직 조리 전이에요. 지금 취소하면 전액이 바로 환불돼요. 취소할까요?",
+      },
+      {
+        ask: [
+          {
+            label: "네, 취소해 주세요",
+            branch: [
+              {
+                receipt: {
+                  title: "주문 취소 완료",
+                  lines: [
+                    ["환불 금액", "17,500원 전액 (즉시)"],
+                    ["취소 수수료", "0원"],
+                    ["사장님 알림", "조리 전이라 손실 없음 — 자동 안내됨"],
+                  ],
+                  note: "환불은 이미 들어갔어요. 마음 바뀌면 언제든 다시 주문하세요.",
+                },
+              },
+              ...closing,
+            ],
+          },
+          {
+            label: "조리가 시작됐다면 어떻게 되나요?",
+            branch: [
+              {
+                ai: "좋은 질문이에요. 예전 같으면 “조리 중엔 취소 불가”라고 끊었겠죠. 저는 대신 사장님 AI와 그 자리에서 협의해요 — 조리 전 메뉴만 부분 취소하거나, 사장님이 수락하면 전체 취소도 가능해요. 재료가 이미 들어간 만큼만 정산하고 나머지는 환불하는 식이에요. 취소가 ‘되냐 안 되냐’가 아니라 ‘어디까지 가능하냐’를 찾는 게 제 일이에요.",
+              },
+              { ai: "지금 주문은 아직 조리 전이니, 취소 원하시면 말씀만 하세요." },
+              {
+                ask: [
+                  {
+                    label: "네, 그럼 취소해 주세요",
+                    branch: [
+                      {
+                        receipt: {
+                          title: "주문 취소 완료",
+                          lines: [
+                            ["환불 금액", "17,500원 전액 (즉시)"],
+                            ["취소 수수료", "0원"],
+                          ],
+                          note: "환불은 이미 들어갔어요.",
+                        },
+                      },
+                      ...closing,
+                    ],
+                  },
+                  {
+                    label: "아니요, 그냥 받을게요",
+                    branch: [
+                      { ai: "네! 주문은 그대로 진행돼요. 맛있게 드세요. 도착까지 제가 지켜보고 있을게요." },
+                      ...closing,
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
   "taste-issue": {
     label: "음식 상태가 이상해요",
     icon: "taste",
@@ -621,6 +698,41 @@ const ownerScenarios = {
     ],
   },
 
+  "penalty-appeal": {
+    label: "취소율 페널티가 억울해요",
+    icon: "appeal",
+    flow: [
+      {
+        ai: "사장님, 이번 주 취소율 경고 때문이시죠? 소명서 쓰실 필요 없어요. 취소 건별 귀책은 제가 이미 분류해 뒀거든요. 같이 보시죠.",
+      },
+      {
+        action: {
+          title: "이번 주 취소 7건 귀책 분류 (완료)",
+          steps: [
+            "고객 단순 변심 4건 — 가게 귀책 아님",
+            "라이더 배차 실패 1건 — 가게 귀책 아님",
+            "재료 소진 2건 — AI 협의 취소로 페널티 면제 대상",
+          ],
+        },
+      },
+      {
+        ai: "7건 중 가게 책임으로 잡힐 건 0건이에요. 경고 자체가 잘못 나갔네요. 바로 정정할게요.",
+      },
+      {
+        receipt: {
+          title: "페널티 정정 완료",
+          lines: [
+            ["취소율 경고", "철회 — 기록에서 삭제"],
+            ["노출 제한", "즉시 해제"],
+            ["시스템 조치", "동일 오분류 가맹점 일괄 재심사 시작"],
+          ],
+          note: "사장님이 소명하기 전에 데이터가 먼저 말하게 하는 게 맞는 순서예요. 죄송합니다.",
+        },
+      },
+      ...closing,
+    ],
+  },
+
   "menu-edit": {
     label: "메뉴/영업시간을 바꾸고 싶어요",
     icon: "edit",
@@ -895,6 +1007,41 @@ const riderScenarios = {
     ],
   },
 
+  "account-suspend": {
+    label: "계정이 정지됐어요 (소명할게요)",
+    icon: "suspend",
+    flow: [
+      {
+        ai: "준호님, 많이 답답하셨죠. 예전 방식이라면 사유도 모른 채 소명 메일을 보내고 무기한 기다리셨을 거예요. 저는 반대로 합니다 — 먼저 제재 사유와 근거를 전부 공개할게요.",
+      },
+      {
+        action: {
+          title: "제재 근거 데이터 공개",
+          steps: [
+            "사유: 6/10 배달완료 처리 후 미전달 신고 1건",
+            "당시 GPS·사진 기록 재검증 중",
+            "문 앞 사진 + 위치 일치 확인 — 정상 배달로 재판정",
+          ],
+        },
+      },
+      {
+        ai: "재검증 결과 정상 배달이 맞네요. 고객 착오 신고였어요. 준호님 잘못이 아닙니다.",
+      },
+      {
+        receipt: {
+          title: "계정 정지 해제",
+          lines: [
+            ["계정 상태", "즉시 복구 — 지금 콜 받을 수 있어요"],
+            ["정지 기간 기회손실", "평균 운행 수입 기준 보상 지급"],
+            ["무사고 기록", "원상 복구"],
+          ],
+          note: "오판정으로 멈췄던 시간은 돈으로 돌려드리는 게 맞아요. 오늘도 안전 운행하세요.",
+        },
+      },
+      ...closing,
+    ],
+  },
+
   "batch-question": {
     label: "배차/수수료 기준이 궁금해요",
     icon: "question",
@@ -968,8 +1115,9 @@ export const PERSONAS = {
     greeting:
       "선재님, 안녕하세요. 14분 전에 받으신 엽기떡볶이 주문 때문에 오셨을 것 같아서 먼저 꺼내놨어요. 아래에서 누르기만 하세요.",
     predicted: ["missing-item", "late-delivery", "taste-issue"],
-    others: ["refund-status", "wrong-address"],
+    others: ["refund-status", "wrong-address", "cancel-order"],
     keywords: [
+      { words: ["취소"], id: "cancel-order" },
       { words: ["환불", "돈"], id: "refund-status" },
       { words: ["빠", "누락", "안 왔", "안왔"], id: "missing-item" },
       { words: ["늦", "지연", "언제 와", "어디"], id: "late-delivery" },
@@ -996,8 +1144,9 @@ export const PERSONAS = {
     greeting:
       "사장님, 피크 시간에 고생 많으세요. 새벽에 달린 별점 1점 리뷰, 저도 봤어요. 분석은 이미 끝내놨으니 누르기만 하세요.",
     predicted: ["review-dispute", "rider-wait", "out-of-stock"],
-    others: ["settlement", "menu-edit"],
+    others: ["settlement", "menu-edit", "penalty-appeal"],
     keywords: [
+      { words: ["페널티", "취소율", "경고", "소명", "억울"], id: "penalty-appeal" },
       { words: ["리뷰", "별점", "악성"], id: "review-dispute" },
       { words: ["정산", "수수료", "입금", "돈"], id: "settlement" },
       { words: ["재료", "품절", "취소", "소진"], id: "out-of-stock" },
@@ -1024,8 +1173,9 @@ export const PERSONAS = {
     greeting:
       "준호님, 비 오는데 고생 많으세요. 운전 중이시면 음성 버튼으로 말씀하세요. 지금 수행 중인 배달 관련이면 아래에서 바로 고르시면 돼요.",
     predicted: ["customer-noanswer", "wrong-route", "accident"],
-    others: ["fee-missing", "batch-question"],
+    others: ["fee-missing", "batch-question", "account-suspend"],
     keywords: [
+      { words: ["정지", "제재", "소명", "막혔", "블락"], id: "account-suspend" },
       { words: ["사고", "넘어", "다쳤", "쏟"], id: "accident" },
       { words: ["문", "연락", "전화", "응답", "안 받", "안받"], id: "customer-noanswer" },
       { words: ["배달비", "수수료", "누락", "정산", "돈"], id: "fee-missing" },

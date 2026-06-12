@@ -113,8 +113,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 관제실 데모 */}
-        <section className="mt-6">
+        {/* 관제실 데모 + 업무 지도 */}
+        <section className="mt-6 flex flex-col gap-3">
+          <Link
+            to="/map"
+            className="flex items-center justify-between rounded-3xl border-2 border-itda-200 bg-itda-50 p-5 shadow-card transition-transform hover:-translate-y-0.5"
+          >
+            <span>
+              <span className="block text-base font-extrabold text-itda-900">
+                🗺️ 업무 재편 지도
+              </span>
+              <span className="block text-sm text-itda-700">
+                배달 CS 업무 49종 전수 분석 — 구닥다리 워크플로우 vs 잇다
+              </span>
+            </span>
+            <FiArrowRight className="shrink-0 text-xl text-itda-500" />
+          </Link>
           <Link
             to="/relay"
             className="flex items-center justify-between rounded-3xl bg-ink p-5 text-white shadow-card-lg transition-transform hover:-translate-y-0.5"

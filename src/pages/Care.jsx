@@ -133,7 +133,15 @@ export default function Care() {
       setTyping(false);
       push({
         kind: "ai",
-        text: "네, 편하게 말씀해 주세요. 아래에 글로 적으셔도 되고, 마이크 버튼을 누르고 말로 하셔도 돼요. 격식은 필요 없어요 — “떡볶이 안 왔어” 정도면 충분합니다.",
+        text: "네, 편하게 말씀해 주세요. 아래에 글로 적으셔도 되고, 마이크 버튼을 누르고 말로 하셔도 돼요. 격식은 필요 없어요 — “떡볶이 안 왔어” 정도면 충분합니다. 아니면 이런 일로 오셨을 수도 있겠네요:",
+      });
+      push({
+        kind: "ask",
+        answered: null,
+        options: persona.others.map((sid) => ({
+          label: persona.scenarios[sid].label,
+          scenarioId: sid,
+        })),
       });
       inputRef.current?.focus();
       return;
