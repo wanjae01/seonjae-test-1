@@ -1,9 +1,9 @@
 {
-  "name": "seonjae-test-boilerplate",
-  "version": "0.1.0",
+  "name": "itda-ai-care",
+  "version": "1.0.0",
+  "description": "잇다(ITDA) — 사람 없는 고객센터. 고객·사장님·라이더를 하나의 AI가 잇는 CS as a Service",
   "private": true,
   "dependencies": {
-    "@designbycode/tailwindcss-text-stroke": "^1.2.1",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
